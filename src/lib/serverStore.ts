@@ -21,6 +21,9 @@ export async function getServerSettings(): Promise<SiteSettings> {
         }
 
         return {
+          artist_name: settingsMap.artist_name
+            ? JSON.parse(settingsMap.artist_name)
+            : DEFAULT_SETTINGS.artist_name,
           gallery_images: settingsMap.gallery_images
             ? JSON.parse(settingsMap.gallery_images)
             : DEFAULT_SETTINGS.gallery_images,
@@ -80,6 +83,7 @@ export async function saveServerSettings(
   if (supabase) {
     try {
       const entries: { key: string; value: string }[] = [
+        { key: "artist_name", value: JSON.stringify(nextSettings.artist_name ?? DEFAULT_SETTINGS.artist_name) },
         { key: "gallery_images", value: JSON.stringify(nextSettings.gallery_images) },
         { key: "pricing_normal", value: JSON.stringify(nextSettings.pricing_normal) },
         { key: "pricing_chibi", value: JSON.stringify(nextSettings.pricing_chibi) },

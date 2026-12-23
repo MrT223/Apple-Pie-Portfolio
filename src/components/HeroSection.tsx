@@ -1,16 +1,12 @@
 "use client";
 
-import React, { useState, useEffect, useRef } from "react";
+import React, { useState, useRef } from "react";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { AppleBlossoms, HeartApple, RotatingStars } from "./AppleAnimations";
 import AdminPasswordModal from "./AdminPasswordModal";
-
-const JAPANESE_QUOTES = [
-  "天上天下唯我独尊",
-  "敵が次の手を予測できるなら、動かなければいい。",
-  "おしっこをしても必ずうんちが出るわけじゃないが、うんちをする時は必ずおしっこが出る。",
-];
+import { useSettings } from "@/lib/useSettings";
+import { DEFAULT_SETTINGS } from "@/lib/defaultData";
 
 // Secret sequence to trigger admin mode
 // Order: #OC / Character -> #fanart -> #illustration -> #chibi cute
@@ -23,7 +19,7 @@ const SECRET_SEQUENCE = [
 
 export default function HeroSection() {
   const router = useRouter();
-  const [quote, setQuote] = useState(JAPANESE_QUOTES[0]);
+  const { settings } = useSettings();
 
   // Secret admin trigger state
   const [seqStep, setSeqStep] = useState(0);
@@ -31,11 +27,6 @@ export default function HeroSection() {
 
   // Admin Modal state
   const [isPasswordModalOpen, setIsPasswordModalOpen] = useState(false);
-
-  useEffect(() => {
-    const randomIndex = Math.floor(Math.random() * JAPANESE_QUOTES.length);
-    setQuote(JAPANESE_QUOTES[randomIndex]);
-  }, []);
 
   const handleTagClick = (tag: string) => {
     // Clear existing timer
@@ -127,19 +118,13 @@ export default function HeroSection() {
 
           {/* Artist name */}
           <h1 className="font-[family-name:var(--font-family-display)] text-4xl sm:text-5xl text-apple-red text-shadow-cute mb-3">
-            🍎 Pie 🍏
+            {settings.artist_name || DEFAULT_SETTINGS.artist_name}
           </h1>
 
           {/* Subtitle */}
-          <div className="space-y-1 mb-6">
+          <div className="mb-6">
             <p className="text-base sm:text-lg text-[#4A2810] font-bold">
               ✿ Digital Illustrator ✿
-            </p>
-            <p
-              className="text-sm text-[#4A2810]/70 font-medium min-h-[1.25rem] transition-opacity duration-300"
-              suppressHydrationWarning
-            >
-              {quote}
             </p>
           </div>
 

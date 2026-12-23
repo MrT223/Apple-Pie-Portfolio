@@ -456,83 +456,6 @@ export default function AdminDashboardModal({
                 </div>
               </div>
 
-              {/* Chibi Style */}
-              <div className="bg-white rounded-2xl p-4 sm:p-5 border-2 border-leaf-green/25 space-y-4">
-                <div className="flex items-center gap-2">
-                  <span className="text-xl">🍏</span>
-                  <h4 className="font-extrabold text-[#4A2810] text-base">
-                    Gói Chibi Style (3 Hạng Mục)
-                  </h4>
-                </div>
-
-                <div className="overflow-x-auto">
-                  <table className="w-full text-left text-xs sm:text-sm">
-                    <thead>
-                      <tr className="border-b border-leaf-green/20 text-[#4A2810]/70 uppercase text-[11px]">
-                        <th className="py-2 px-2">Hạng mục</th>
-                        <th className="py-2 px-2">Sketch</th>
-                        <th className="py-2 px-2">Lineart</th>
-                        <th className="py-2 px-2">Full Color</th>
-                      </tr>
-                    </thead>
-                    <tbody className="divide-y divide-leaf-green/10">
-                      {formData.pricing_chibi.map((row, idx) => (
-                        <tr key={idx}>
-                          <td className="py-2.5 px-2 font-bold text-[#4A2810]">
-                            <input
-                              type="text"
-                              value={row.type}
-                              onChange={(e) => {
-                                const copy = [...formData.pricing_chibi];
-                                copy[idx] = { ...copy[idx], type: e.target.value };
-                                setFormData({ ...formData, pricing_chibi: copy });
-                              }}
-                              className="w-24 sm:w-28 px-2 py-1 rounded-lg border border-leaf-green/20 text-xs font-bold"
-                            />
-                          </td>
-                          <td className="py-2.5 px-2">
-                            <input
-                              type="text"
-                              value={row.sketch}
-                              onChange={(e) => {
-                                const copy = [...formData.pricing_chibi];
-                                copy[idx] = { ...copy[idx], sketch: e.target.value };
-                                setFormData({ ...formData, pricing_chibi: copy });
-                              }}
-                              className="w-24 sm:w-28 px-2 py-1 rounded-lg border border-emerald-200 text-emerald-800 text-xs font-semibold"
-                            />
-                          </td>
-                          <td className="py-2.5 px-2">
-                            <input
-                              type="text"
-                              value={row.line}
-                              onChange={(e) => {
-                                const copy = [...formData.pricing_chibi];
-                                copy[idx] = { ...copy[idx], line: e.target.value };
-                                setFormData({ ...formData, pricing_chibi: copy });
-                              }}
-                              className="w-24 sm:w-28 px-2 py-1 rounded-lg border border-rose-200 text-apple-red text-xs font-semibold"
-                            />
-                          </td>
-                          <td className="py-2.5 px-2">
-                            <input
-                              type="text"
-                              value={row.full}
-                              onChange={(e) => {
-                                const copy = [...formData.pricing_chibi];
-                                copy[idx] = { ...copy[idx], full: e.target.value };
-                                setFormData({ ...formData, pricing_chibi: copy });
-                              }}
-                              className="w-24 sm:w-28 px-2 py-1 rounded-lg border border-amber-300 text-amber-900 text-xs font-bold"
-                            />
-                          </td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </div>
-              </div>
-
               {/* Chibi YCH */}
               <div className="bg-white rounded-2xl p-4 sm:p-5 border-2 border-star-pink/40 space-y-3">
                 <div className="flex items-center gap-2">
@@ -813,6 +736,23 @@ export default function AdminDashboardModal({
               </div>
 
               <div className="space-y-3.5">
+                <div>
+                  <label className="block text-[11px] font-bold uppercase text-[#4A2810]/70 mb-1">
+                    Tên hiển thị trang chủ (Artist Name)
+                  </label>
+                  <input
+                    type="text"
+                    value={formData.artist_name ?? "🍎 Pie 🍏"}
+                    onChange={(e) =>
+                      setFormData({
+                        ...formData,
+                        artist_name: e.target.value,
+                      })
+                    }
+                    className="w-full px-3.5 py-2 rounded-xl border border-apple-red/20 text-sm font-bold text-apple-red focus:border-apple-red focus:outline-hidden bg-cream/20"
+                  />
+                </div>
+
                 <div>
                   <label className="block text-[11px] font-bold uppercase text-[#4A2810]/70 mb-1">
                     Lời chào đầu (Greeting)

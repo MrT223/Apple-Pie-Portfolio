@@ -32,6 +32,7 @@ export interface AboutMeData {
 }
 
 export interface SiteSettings {
+  artist_name?: string;
   gallery_images: GalleryImage[];
   pricing_normal: PricingItem[];
   pricing_chibi: PricingItem[];
@@ -145,6 +146,7 @@ export const DEFAULT_ABOUT_ME: AboutMeData = {
 };
 
 export const DEFAULT_SETTINGS: SiteSettings = {
+  artist_name: "🍎 Pie 🍏",
   gallery_images: DEFAULT_GALLERY_IMAGES,
   pricing_normal: DEFAULT_PRICING_NORMAL,
   pricing_chibi: DEFAULT_PRICING_CHIBI,

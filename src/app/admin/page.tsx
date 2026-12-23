@@ -834,78 +834,6 @@ export default function AdminPage() {
                 </div>
               </div>
 
-              {/* Chibi Style Table */}
-              <div className="bg-white rounded-3xl p-4 sm:p-6 border-2 border-leaf-green/25 shadow-sm space-y-4 max-w-full overflow-hidden">
-                <div className="flex items-center gap-2.5 pb-3 border-b border-leaf-green/15">
-                  <span className="text-2xl sm:text-3xl">🍏</span>
-                  <div>
-                    <h3 className="text-base sm:text-xl font-extrabold text-[#4A2810]">
-                      Gói Chibi Style
-                    </h3>
-                    <p className="text-xs text-[#4A2810]/70">
-                      Headshot, Half-body, Full-body
-                    </p>
-                  </div>
-                </div>
-
-                <div className="w-full max-w-full overflow-x-auto pb-2 scrollbar-thin">
-                  <table className="w-full min-w-[340px] text-left text-xs sm:text-sm">
-                    <thead>
-                      <tr className="border-b-2 border-leaf-green/20 text-[#4A2810]/70 uppercase text-[11px] font-extrabold">
-                        <th className="py-2.5 px-3">Hạng mục</th>
-                        <th className="py-2.5 px-3 text-emerald-800">Lineart</th>
-                        <th className="py-2.5 px-3 text-amber-900">Full Color</th>
-                      </tr>
-                    </thead>
-                    <tbody className="divide-y divide-leaf-green/10">
-                      {formData.pricing_chibi.map((row, idx) => (
-                        <tr key={idx} className="hover:bg-cream/20 transition-colors">
-                          <td className="py-2.5 px-3">
-                            <input
-                              type="text"
-                              value={row.type}
-                              onChange={(e) => {
-                                const copy = [...formData.pricing_chibi];
-                                copy[idx] = { ...copy[idx], type: e.target.value };
-                                setFormData({ ...formData, pricing_chibi: copy });
-                                setHasChanges(true);
-                              }}
-                              className="w-28 sm:w-32 px-2.5 py-1.5 rounded-xl border border-leaf-green/25 text-xs sm:text-sm font-extrabold text-[#4A2810] bg-white shadow-xs"
-                            />
-                          </td>
-                          <td className="py-2.5 px-3">
-                            <input
-                              type="text"
-                              value={row.line}
-                              onChange={(e) => {
-                                const copy = [...formData.pricing_chibi];
-                                copy[idx] = { ...copy[idx], line: e.target.value };
-                                setFormData({ ...formData, pricing_chibi: copy });
-                                setHasChanges(true);
-                              }}
-                              className="w-28 sm:w-32 px-2.5 py-1.5 rounded-xl border border-rose-200 text-xs sm:text-sm font-extrabold text-apple-red bg-rose-50/40"
-                            />
-                          </td>
-                          <td className="py-2.5 px-3">
-                            <input
-                              type="text"
-                              value={row.full}
-                              onChange={(e) => {
-                                const copy = [...formData.pricing_chibi];
-                                copy[idx] = { ...copy[idx], full: e.target.value };
-                                setFormData({ ...formData, pricing_chibi: copy });
-                                setHasChanges(true);
-                              }}
-                              className="w-28 sm:w-32 px-2.5 py-1.5 rounded-xl border-2 border-amber-300 text-xs sm:text-sm font-extrabold text-[#4A2810] bg-amber-50"
-                            />
-                          </td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </div>
-              </div>
-
               {/* Chibi YCH Box */}
               <div className="bg-white rounded-3xl p-4 sm:p-6 border-2 border-star-pink/40 shadow-sm space-y-4 max-w-full overflow-hidden">
                 <div className="flex items-center gap-2.5 pb-3 border-b border-star-pink/20">
@@ -1234,6 +1162,25 @@ export default function AdminPage() {
                 <div className="space-y-3.5">
                   <div>
                     <label className="block text-xs font-bold text-[#4A2810] mb-1 uppercase tracking-wider">
+                      Tên hiển thị trang chủ (Artist Name)
+                    </label>
+                    <input
+                      type="text"
+                      value={formData.artist_name ?? DEFAULT_SETTINGS.artist_name ?? ""}
+                      onChange={(e) => {
+                        setFormData({
+                          ...formData,
+                          artist_name: e.target.value,
+                        });
+                        setHasChanges(true);
+                      }}
+                      placeholder="🍎 Pie 🍏"
+                      className="w-full px-3.5 py-2 rounded-2xl border-2 border-apple-red/20 font-bold text-sm sm:text-base text-apple-red bg-[#FFFDF9] focus:border-apple-red focus:outline-hidden"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="block text-xs font-bold text-[#4A2810] mb-1 uppercase tracking-wider">
                       Lời chào đầu (Greeting)
                     </label>
                     <input
@@ -1297,7 +1244,7 @@ export default function AdminPage() {
                     <div className="absolute -top-1 right-10 w-12 h-5 bg-apple-red/35 rotate-[4deg] rounded-sm pointer-events-none" />
 
                     <h3 className="font-[family-name:var(--font-family-display)] text-xl sm:text-2xl text-apple-red text-center mb-4 text-shadow-cute">
-                      About Me ✿
+                      {formData.artist_name || DEFAULT_SETTINGS.artist_name} — About Me ✿
                     </h3>
 
                     <div className="text-[#4A2810] text-sm sm:text-[15px] leading-loose text-center font-medium space-y-3.5">

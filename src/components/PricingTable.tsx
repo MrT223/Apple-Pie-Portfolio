@@ -5,11 +5,10 @@ import { WobbleApple } from "./AppleAnimations";
 import { useSettings } from "@/lib/useSettings";
 import { PricingItem, YCHPricing } from "@/lib/defaultData";
 
-type PricingCategory = "normal" | "chibi" | "ych";
+type PricingCategory = "normal" | "ych";
 
 const tabs: { key: PricingCategory; label: string; emoji: string }[] = [
   { key: "normal", label: "Normal Style", emoji: "🍎" },
-  { key: "chibi", label: "Chibi Style", emoji: "🍏" },
   { key: "ych", label: "Chibi YCH", emoji: "🌟" },
 ];
 
@@ -18,7 +17,6 @@ export default function PricingTable() {
   const [activeTab, setActiveTab] = useState<PricingCategory>("normal");
 
   const normalPrices = settings.pricing_normal;
-  const chibiPrices = settings.pricing_chibi;
   const ychPricing = settings.pricing_ych;
 
   return (
@@ -50,7 +48,6 @@ export default function PricingTable() {
       {/* Pricing content */}
       <div className="animate-[fade-in-up_0.3s_ease-out_forwards]" key={activeTab}>
         {activeTab === "normal" && <NormalPricingCards prices={normalPrices} />}
-        {activeTab === "chibi" && <ChibiPricingCards prices={chibiPrices} />}
         {activeTab === "ych" && <YCHPricingCard pricing={ychPricing} />}
       </div>
     </div>
@@ -80,47 +77,6 @@ function NormalPricingCards({ prices }: { prices: PricingItem[] }) {
                 Lineart
               </span>
               <span className="text-base sm:text-lg font-extrabold text-apple-red block">
-                {item.line}
-              </span>
-            </div>
-
-            <div className="rounded-2xl p-3.5 sm:p-4 text-center bg-amber-100/60 border-2 border-amber-300 shadow-xs hover:border-amber-400 transition-colors">
-              <span className="text-[11px] sm:text-xs font-extrabold uppercase tracking-wider block mb-1 text-amber-900">
-                Full Color ✦
-              </span>
-              <span className="text-base sm:text-lg font-extrabold text-[#4A2810] block">
-                {item.full}
-              </span>
-            </div>
-          </div>
-        </div>
-      ))}
-    </div>
-  );
-}
-
-function ChibiPricingCards({ prices }: { prices: PricingItem[] }) {
-  return (
-    <div className="space-y-4 sm:space-y-5">
-      {prices.map((item, index) => (
-        <div
-          key={item.type + index}
-          className="bg-white rounded-3xl border-2 border-leaf-green/25 p-5 sm:p-6 shadow-sm hover:shadow-md transition-all duration-300"
-          style={{ animationDelay: `${index * 0.06}s` }}
-        >
-          <div className="flex items-center justify-between mb-4">
-            <h3 className="font-extrabold text-[#4A2810] text-lg sm:text-xl flex items-center gap-2.5 tracking-wide">
-              <span className="text-2xl">🍏</span>
-              {item.type}
-            </h3>
-          </div>
-
-          <div className="grid grid-cols-2 gap-3 sm:gap-4">
-            <div className="rounded-2xl p-3.5 sm:p-4 text-center bg-emerald-50/70 border border-emerald-200/70 hover:border-emerald-300 transition-colors">
-              <span className="text-[11px] sm:text-xs font-extrabold uppercase tracking-wider block mb-1 text-emerald-800">
-                Lineart
-              </span>
-              <span className="text-base sm:text-lg font-extrabold text-leaf-green-dark block">
                 {item.line}
               </span>
             </div>
