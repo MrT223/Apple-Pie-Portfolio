@@ -770,7 +770,7 @@ export default function AdminPage() {
                       Gói Normal Style (Bảng Giá Chuẩn)
                     </h3>
                     <p className="text-xs text-[#4A2810]/70">
-                      Headshot, Chest-up, Half-body, Knee-up, Full-body
+                      Chest-up, Half-body, Knee-up, Full-body
                     </p>
                   </div>
                 </div>
@@ -786,7 +786,8 @@ export default function AdminPage() {
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-apple-red/10">
-                      {formData.pricing_normal.map((row, idx) => (
+                      {formData.pricing_normal.map((row, idx) =>
+                        row.type.trim().toLowerCase() === "headshot" ? null : (
                         <tr key={idx} className="hover:bg-cream/20 transition-colors">
                           <td className="py-2.5 px-3">
                             <input
@@ -828,7 +829,8 @@ export default function AdminPage() {
                             />
                           </td>
                         </tr>
-                      ))}
+                        )
+                      )}
                     </tbody>
                   </table>
                 </div>

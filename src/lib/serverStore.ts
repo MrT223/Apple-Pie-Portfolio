@@ -27,9 +27,10 @@ export async function getServerSettings(): Promise<SiteSettings> {
           gallery_images: settingsMap.gallery_images
             ? JSON.parse(settingsMap.gallery_images)
             : DEFAULT_SETTINGS.gallery_images,
-          pricing_normal: settingsMap.pricing_normal
-            ? JSON.parse(settingsMap.pricing_normal)
-            : DEFAULT_SETTINGS.pricing_normal,
+          pricing_normal: (settingsMap.pricing_normal
+            ? (JSON.parse(settingsMap.pricing_normal) as typeof DEFAULT_SETTINGS.pricing_normal)
+            : DEFAULT_SETTINGS.pricing_normal
+          ).filter((item) => item.type.trim().toLowerCase() !== "headshot"),
           pricing_chibi: settingsMap.pricing_chibi
             ? JSON.parse(settingsMap.pricing_chibi)
             : DEFAULT_SETTINGS.pricing_chibi,

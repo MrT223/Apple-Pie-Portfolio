@@ -16,7 +16,9 @@ export default function PricingTable() {
   const { settings } = useSettings();
   const [activeTab, setActiveTab] = useState<PricingCategory>("normal");
 
-  const normalPrices = settings.pricing_normal;
+  const normalPrices = settings.pricing_normal.filter(
+    (item) => item.type.trim().toLowerCase() !== "headshot"
+  );
   const ychPricing = settings.pricing_ych;
 
   return (

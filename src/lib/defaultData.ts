@@ -72,7 +72,6 @@ export const DEFAULT_GALLERY_IMAGES: GalleryImage[] = [
 ];
 
 export const DEFAULT_PRICING_NORMAL: PricingItem[] = [
-  { type: "Headshot", line: "180.000₫", full: "380.000₫" },
   { type: "Chest-up", line: "230.000₫", full: "480.000₫" },
   { type: "Half-body", line: "300.000₫", full: "600.000₫" },
   { type: "Knee-up", line: "370.000₫", full: "750.000₫" },
