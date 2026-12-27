@@ -12,7 +12,7 @@ export default function ToSPage() {
   return (
     <div className="page-enter relative min-h-screen pb-16">
       {/* Header */}
-      <header className="relative pt-10 pb-8 text-center overflow-hidden">
+      <header className="relative pt-14 pb-8 text-center overflow-hidden">
         <div className="absolute inset-0 gingham-bg opacity-25" />
 
         <div className="relative z-10 px-4">

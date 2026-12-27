@@ -55,20 +55,22 @@ export default function ToSAccordion({ sections: initialSections }: { sections?:
             {/* Content */}
             <div
               className={`
-                transition-all duration-300 ease-in-out
-                ${isOpen ? "max-h-[800px] opacity-100" : "max-h-0 opacity-0 overflow-hidden"}
+                grid transition-[grid-template-rows,opacity] duration-300 ease-in-out
+                ${isOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"}
               `}
             >
-              <div className="px-5 pb-5 pt-1 border-t border-apple-red/10 space-y-3.5 bg-apple-red-50/20">
-                {section.content.map((item, i) => (
-                  <div
-                    key={i}
-                    className="flex items-start gap-3 text-[15px] sm:text-base leading-loose text-[#4A2810] font-medium"
-                  >
-                    <span className="text-apple-red mt-1.5 flex-shrink-0 text-xs">✦</span>
-                    <p className="flex-1">{item}</p>
-                  </div>
-                ))}
+              <div className="overflow-hidden">
+                <div className="px-5 pb-5 pt-1 border-t border-apple-red/10 space-y-3.5 bg-apple-red-50/20">
+                  {section.content.map((item, i) => (
+                    <div
+                      key={i}
+                      className="flex items-start gap-3 text-[15px] sm:text-base leading-loose text-[#4A2810] font-medium"
+                    >
+                      <span className="text-apple-red mt-1.5 flex-shrink-0 text-xs">✦</span>
+                      <p className="flex-1">{item}</p>
+                    </div>
+                  ))}
+                </div>
               </div>
             </div>
           </div>
