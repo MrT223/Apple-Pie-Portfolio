@@ -14,30 +14,31 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://nihon-oss.vercel.app"),
-  title: "🍎 Pie 🍏 — Commission Portfolio",
-  description: "Digital artist portfolio & commission information. Illustrations, OC, fanart, chibi and more! コミッション受付中 ✿",
+  title: "🍎 Táo Trái Mùa 🍏 — Commission Portfolio",
+  description: "Digital artist portfolio & commission information. Illustrations, OC, fanart, chibi and more! ✿",
   keywords: ["digital art", "commission", "illustration", "chibi", "fanart", "artist portfolio"],
   openGraph: {
-    title: "🍎 Pie 🍏 — Commission Portfolio",
+    title: "🍎 Táo Trái Mùa 🍏 — Commission Portfolio",
     description: "Digital artist portfolio & commission information ✿",
     url: "https://nihon-oss.vercel.app",
-    siteName: "🍎 Pie 🍏 — Commission Portfolio",
+    siteName: "🍎 Táo Trái Mùa 🍏 — Commission Portfolio",
     type: "website",
     locale: "vi_VN",
     images: [
       {
-        url: "/banner.jpg",
+        url: "/og-banner.jpg",
         width: 1200,
-        height: 412,
-        alt: "🍎 Pie 🍏 — Commission Portfolio",
+        height: 630,
+        type: "image/jpeg",
+        alt: "🍎 Táo Trái Mùa 🍏 — Commission Portfolio",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "🍎 Pie 🍏 — Commission Portfolio",
+    title: "🍎 Táo Trái Mùa 🍏 — Commission Portfolio",
     description: "Digital artist portfolio & commission information ✿",
-    images: ["/banner.jpg"],
+    images: ["/og-banner.jpg"],
   },
 };
 

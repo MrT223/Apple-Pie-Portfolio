@@ -1176,7 +1176,7 @@ export default function AdminPage() {
                         });
                         setHasChanges(true);
                       }}
-                      placeholder="🍎 Pie 🍏"
+                      placeholder="🍎 Táo Trái Mùa 🍏"
                       className="w-full px-3.5 py-2 rounded-2xl border-2 border-apple-red/20 font-bold text-sm sm:text-base text-apple-red bg-[#FFFDF9] focus:border-apple-red focus:outline-hidden"
                     />
                   </div>

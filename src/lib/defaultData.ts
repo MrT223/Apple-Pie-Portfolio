@@ -145,7 +145,7 @@ export const DEFAULT_ABOUT_ME: AboutMeData = {
 };
 
 export const DEFAULT_SETTINGS: SiteSettings = {
-  artist_name: "🍎 Pie 🍏",
+  artist_name: "🍎 Táo Trái Mùa 🍏",
   gallery_images: DEFAULT_GALLERY_IMAGES,
   pricing_normal: DEFAULT_PRICING_NORMAL,
   pricing_chibi: DEFAULT_PRICING_CHIBI,

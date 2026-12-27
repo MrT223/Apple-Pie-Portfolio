@@ -742,7 +742,7 @@ export default function AdminDashboardModal({
                   </label>
                   <input
                     type="text"
-                    value={formData.artist_name ?? "🍎 Pie 🍏"}
+                    value={formData.artist_name ?? "🍎 Táo Trái Mùa 🍏"}
                     onChange={(e) =>
                       setFormData({
                         ...formData,
