@@ -2,10 +2,14 @@
 
 import React from "react";
 import { useSettings } from "@/lib/useSettings";
+import { DEFAULT_EN_CONTENT } from "@/lib/defaultData";
 
 export default function PricingNotesSection() {
-  const { settings } = useSettings();
-  const notes = settings.pricing_notes || [];
+  const { settings, language } = useSettings();
+  const notes =
+    language === "en"
+      ? settings.en?.pricing_notes || DEFAULT_EN_CONTENT.pricing_notes
+      : settings.pricing_notes || [];
 
   return (
     <section className="px-4 sm:px-5 pb-12">
@@ -14,7 +18,8 @@ export default function PricingNotesSection() {
         <div className="absolute -top-1 left-8 w-12 h-5 bg-star-pink/30 rotate-[-3deg] rounded-sm" />
 
         <h2 className="font-extrabold text-[#4A2810] text-lg sm:text-xl mb-5 flex items-center gap-2.5">
-          <span className="text-xl">📝</span> Lưu ý quan trọng
+          <span className="text-xl">📝</span>{" "}
+          {language === "en" ? "Important Notes" : "Lưu ý quan trọng"}
         </h2>
 
         <ul className="space-y-3.5 text-[15px] sm:text-base text-[#4A2810] font-medium leading-loose">
@@ -42,7 +47,7 @@ export default function PricingNotesSection() {
             "
           >
             <span>💌</span>
-            <span>Đặt Commission Ngay</span>
+            <span>{language === "en" ? "Order Commission Now" : "Đặt Commission Ngay"}</span>
           </a>
         </div>
       </div>

@@ -46,6 +46,9 @@ export async function getServerSettings(): Promise<SiteSettings> {
           about_me: settingsMap.about_me
             ? JSON.parse(settingsMap.about_me)
             : DEFAULT_SETTINGS.about_me,
+          en: settingsMap.en
+            ? JSON.parse(settingsMap.en)
+            : DEFAULT_SETTINGS.en,
           gallery_version: settingsMap.gallery_version || "1",
         };
       }
@@ -92,6 +95,7 @@ export async function saveServerSettings(
         { key: "pricing_notes", value: JSON.stringify(nextSettings.pricing_notes) },
         { key: "tos_sections", value: JSON.stringify(nextSettings.tos_sections) },
         { key: "about_me", value: JSON.stringify(nextSettings.about_me) },
+        { key: "en", value: JSON.stringify(nextSettings.en ?? DEFAULT_SETTINGS.en) },
         { key: "gallery_version", value: version },
       ];
 

@@ -2,13 +2,16 @@
 
 import React, { useState } from "react";
 import { useSettings } from "@/lib/useSettings";
-import { ToSSection } from "@/lib/defaultData";
+import { ToSSection, DEFAULT_EN_CONTENT } from "@/lib/defaultData";
 
 export default function ToSAccordion({ sections: initialSections }: { sections?: ToSSection[] }) {
-  const { settings } = useSettings();
+  const { settings, language } = useSettings();
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
-  const sections = settings.tos_sections || initialSections || [];
+  const sections =
+    language === "en"
+      ? settings.en?.tos_sections || DEFAULT_EN_CONTENT.tos_sections
+      : settings.tos_sections || initialSections || [];
 
   return (
     <div className="space-y-4">

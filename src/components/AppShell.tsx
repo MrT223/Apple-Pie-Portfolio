@@ -3,6 +3,7 @@
 import React from "react";
 import { usePathname } from "next/navigation";
 import Navigation from "./Navigation";
+import LanguageSwitcher from "./LanguageSwitcher";
 
 export default function AppShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
@@ -20,6 +21,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
   // Regular public website: centered cute mobile application layout with bottom navigation
   return (
     <div className="relative z-10 min-h-screen w-full max-w-md mx-auto bg-[#FFFDF9] shadow-2xl border-x border-apple-red/10 flex flex-col overflow-x-hidden">
+      <LanguageSwitcher />
       <main className="relative z-10 flex-1 pb-24 max-w-full overflow-x-hidden">{children}</main>
       <Navigation />
     </div>

@@ -3,15 +3,17 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useSettings } from "@/lib/useSettings";
 
 const navItems = [
-  { href: "/", label: "Trang Chủ", icon: "🏠", emoji: "🍎" },
-  { href: "/pricing", label: "Bảng Giá", icon: "💰", emoji: "🍏" },
-  { href: "/tos", label: "Điều Khoản", icon: "📋", emoji: "🍎" },
+  { href: "/", labelVi: "Trang Chủ", labelEn: "Home", icon: "🏠", emoji: "🍎" },
+  { href: "/pricing", labelVi: "Bảng Giá", labelEn: "Pricing", icon: "💰", emoji: "🍏" },
+  { href: "/tos", labelVi: "Điều Khoản", labelEn: "ToS", icon: "📋", emoji: "🍎" },
 ];
 
 export default function Navigation() {
   const pathname = usePathname();
+  const { language } = useSettings();
   const [tappedIndex, setTappedIndex] = useState<number | null>(null);
 
   return (
@@ -37,11 +39,12 @@ export default function Navigation() {
         <div className="flex items-center justify-around px-6 py-2.5 max-w-md mx-auto">
           {navItems.map((item, index) => {
             const isActive = pathname === item.href;
+            const label = language === "en" ? item.labelEn : item.labelVi;
             return (
               <Link
                 key={item.href}
                 href={item.href}
-                id={`nav-${item.label.toLowerCase()}`}
+                id={`nav-${item.labelEn.toLowerCase()}`}
                 onClick={() => {
                   setTappedIndex(index);
                   setTimeout(() => setTappedIndex(null), 800);
@@ -78,7 +81,7 @@ export default function Navigation() {
                     ${isActive ? "text-apple-red" : "text-[#4A2810]/70"}
                   `}
                 >
-                  {item.label}
+                  {label}
                 </span>
 
                 {/* Active dot */}

@@ -5,6 +5,9 @@ import Link from "next/link";
 import {
   SiteSettings,
   DEFAULT_SETTINGS,
+  DEFAULT_EN_CONTENT,
+  Language,
+  LocalizedContent,
   ToSSection,
 } from "@/lib/defaultData";
 import { useSettings } from "@/lib/useSettings";
@@ -71,6 +74,7 @@ export default function AdminPage() {
 
   // Dashboard state
   const [activeTab, setActiveTab] = useState<TabKey>("gallery");
+  const [editLang, setEditLang] = useState<Language>("en");
   const [formData, setFormData] = useState<SiteSettings>(settings);
   const [isSaving, setIsSaving] = useState(false);
   const [saveProgressText, setSaveProgressText] = useState("");
@@ -127,6 +131,48 @@ export default function AdminPage() {
     setTimeout(() => {
       setNotification((curr) => (curr?.text === text ? null : curr));
     }, 4500);
+  };
+
+  const enContent: LocalizedContent = {
+    artist_name: formData.en?.artist_name ?? DEFAULT_EN_CONTENT.artist_name,
+    pricing_normal: formData.en?.pricing_normal ?? DEFAULT_EN_CONTENT.pricing_normal,
+    pricing_ych: formData.en?.pricing_ych ?? DEFAULT_EN_CONTENT.pricing_ych,
+    pricing_notes: formData.en?.pricing_notes ?? DEFAULT_EN_CONTENT.pricing_notes,
+    tos_sections: formData.en?.tos_sections ?? DEFAULT_EN_CONTENT.tos_sections,
+    about_me: formData.en?.about_me ?? DEFAULT_EN_CONTENT.about_me,
+  };
+
+  const localizedData: LocalizedContent =
+    editLang === "en"
+      ? enContent
+      : {
+          artist_name: formData.artist_name ?? DEFAULT_SETTINGS.artist_name,
+          pricing_normal: formData.pricing_normal,
+          pricing_ych: formData.pricing_ych,
+          pricing_notes: formData.pricing_notes,
+          tos_sections: formData.tos_sections,
+          about_me: formData.about_me,
+        };
+
+  const updateLocalized = <K extends keyof LocalizedContent>(
+    key: K,
+    value: LocalizedContent[K]
+  ) => {
+    if (editLang === "en") {
+      setFormData((prev) => ({
+        ...prev,
+        en: {
+          ...(prev.en ?? DEFAULT_EN_CONTENT),
+          [key]: value,
+        },
+      }));
+    } else {
+      setFormData((prev) => ({
+        ...prev,
+        [key]: value,
+      }));
+    }
+    setHasChanges(true);
   };
 
   // Login handler
@@ -567,8 +613,8 @@ export default function AdminPage() {
               {[
                 { key: "gallery", label: "Ảnh Sample (Tranh Mẫu)", icon: "🖼️", count: formData.gallery_images.length },
                 { key: "pricing", label: "Bảng Giá Commission", icon: "💰" },
-                { key: "notes", label: "Lưu Ý Bảng Giá", icon: "📝", count: formData.pricing_notes.length },
-                { key: "tos", label: "Điều Khoản Dịch Vụ", icon: "📜", count: formData.tos_sections.length },
+                { key: "notes", label: "Lưu Ý Bảng Giá", icon: "📝", count: localizedData.pricing_notes.length },
+                { key: "tos", label: "Điều Khoản Dịch Vụ", icon: "📜", count: localizedData.tos_sections.length },
                 { key: "about", label: "Giới Thiệu (About Me)", icon: "🍎" },
               ].map((tab) => (
                 <button
@@ -614,7 +660,58 @@ export default function AdminPage() {
         </aside>
 
         {/* Workspace Content */}
-        <main className="flex-1 min-w-0 max-w-full overflow-hidden">
+        <main className="flex-1 min-w-0 max-w-full overflow-hidden space-y-4">
+          {/* Mobile & iPad friendly Language Content Switcher */}
+          {activeTab !== "gallery" && (
+            <div className="bg-white rounded-3xl p-3 sm:p-4 border-2 border-apple-red/15 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div className="flex items-center gap-2.5">
+                <span className="text-xl">🌐</span>
+                <div>
+                  <div className="text-xs sm:text-sm font-extrabold text-[#4A2810]">
+                    Ngôn ngữ nội dung đang sửa:{" "}
+                    <span className="text-apple-red">
+                      {editLang === "en" ? "Tiếng Anh (Mặc định)" : "Tiếng Việt"}
+                    </span>
+                  </div>
+                  <p className="text-[11px] sm:text-xs text-[#4A2810]/65">
+                    Chạm để chuyển đổi giữa bản Tiếng Anh và Tiếng Việt trước khi lưu.
+                  </p>
+                </div>
+              </div>
+
+              <div
+                role="group"
+                aria-label="Chọn ngôn ngữ chỉnh sửa"
+                className="grid grid-cols-2 sm:inline-flex bg-[#FAF4EB] p-1 rounded-2xl border border-apple-red/15 gap-1 w-full sm:w-auto"
+              >
+                <button
+                  type="button"
+                  onClick={() => setEditLang("en")}
+                  className={`min-h-[44px] px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition-all cursor-pointer flex items-center justify-center gap-1.5 ${
+                    editLang === "en"
+                      ? "bg-apple-red text-white shadow-sm"
+                      : "text-[#4A2810]/70 hover:text-[#4A2810]"
+                  }`}
+                >
+                  <span>🇬🇧</span>
+                  <span>English (EN)</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setEditLang("vi")}
+                  className={`min-h-[44px] px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition-all cursor-pointer flex items-center justify-center gap-1.5 ${
+                    editLang === "vi"
+                      ? "bg-apple-red text-white shadow-sm"
+                      : "text-[#4A2810]/70 hover:text-[#4A2810]"
+                  }`}
+                >
+                  <span>🇻🇳</span>
+                  <span>Tiếng Việt (VI)</span>
+                </button>
+              </div>
+            </div>
+          )}
+
           {/* TAB 1: GALLERY ARTWORKS */}
           {activeTab === "gallery" && (
             <div className="space-y-5 max-w-full overflow-hidden">
@@ -786,7 +883,7 @@ export default function AdminPage() {
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-apple-red/10">
-                      {formData.pricing_normal.map((row, idx) =>
+                      {localizedData.pricing_normal.map((row, idx) =>
                         row.type.trim().toLowerCase() === "headshot" ? null : (
                         <tr key={idx} className="hover:bg-cream/20 transition-colors">
                           <td className="py-2.5 px-3">
@@ -794,10 +891,9 @@ export default function AdminPage() {
                               type="text"
                               value={row.type}
                               onChange={(e) => {
-                                const copy = [...formData.pricing_normal];
+                                const copy = [...localizedData.pricing_normal];
                                 copy[idx] = { ...copy[idx], type: e.target.value };
-                                setFormData({ ...formData, pricing_normal: copy });
-                                setHasChanges(true);
+                                updateLocalized("pricing_normal", copy);
                               }}
                               className="w-28 sm:w-32 px-2.5 py-1.5 rounded-xl border border-apple-red/20 text-xs sm:text-sm font-extrabold text-[#4A2810] bg-white shadow-xs"
                             />
@@ -807,10 +903,9 @@ export default function AdminPage() {
                               type="text"
                               value={row.line}
                               onChange={(e) => {
-                                const copy = [...formData.pricing_normal];
+                                const copy = [...localizedData.pricing_normal];
                                 copy[idx] = { ...copy[idx], line: e.target.value };
-                                setFormData({ ...formData, pricing_normal: copy });
-                                setHasChanges(true);
+                                updateLocalized("pricing_normal", copy);
                               }}
                               className="w-28 sm:w-32 px-2.5 py-1.5 rounded-xl border border-rose-200 text-xs sm:text-sm font-extrabold text-apple-red bg-rose-50/40"
                             />
@@ -820,10 +915,9 @@ export default function AdminPage() {
                               type="text"
                               value={row.full}
                               onChange={(e) => {
-                                const copy = [...formData.pricing_normal];
+                                const copy = [...localizedData.pricing_normal];
                                 copy[idx] = { ...copy[idx], full: e.target.value };
-                                setFormData({ ...formData, pricing_normal: copy });
-                                setHasChanges(true);
+                                updateLocalized("pricing_normal", copy);
                               }}
                               className="w-28 sm:w-32 px-2.5 py-1.5 rounded-xl border-2 border-amber-300 text-xs sm:text-sm font-extrabold text-[#4A2810] bg-amber-50"
                             />
@@ -857,14 +951,13 @@ export default function AdminPage() {
                     </label>
                     <input
                       type="text"
-                      value={formData.pricing_ych.title}
-                      onChange={(e) => {
-                        setFormData({
-                          ...formData,
-                          pricing_ych: { ...formData.pricing_ych, title: e.target.value },
-                        });
-                        setHasChanges(true);
-                      }}
+                      value={localizedData.pricing_ych.title}
+                      onChange={(e) =>
+                        updateLocalized("pricing_ych", {
+                          ...localizedData.pricing_ych,
+                          title: e.target.value,
+                        })
+                      }
                       className="w-full px-3.5 py-2 rounded-xl border border-apple-red/20 font-extrabold text-xs sm:text-sm text-[#4A2810]"
                     />
                   </div>
@@ -875,14 +968,13 @@ export default function AdminPage() {
                     </label>
                     <input
                       type="text"
-                      value={formData.pricing_ych.price}
-                      onChange={(e) => {
-                        setFormData({
-                          ...formData,
-                          pricing_ych: { ...formData.pricing_ych, price: e.target.value },
-                        });
-                        setHasChanges(true);
-                      }}
+                      value={localizedData.pricing_ych.price}
+                      onChange={(e) =>
+                        updateLocalized("pricing_ych", {
+                          ...localizedData.pricing_ych,
+                          price: e.target.value,
+                        })
+                      }
                       className="w-full px-3.5 py-2 rounded-xl border border-apple-red/20 font-extrabold text-xs sm:text-sm text-apple-red"
                     />
                   </div>
@@ -893,14 +985,13 @@ export default function AdminPage() {
                     </label>
                     <input
                       type="text"
-                      value={formData.pricing_ych.unit}
-                      onChange={(e) => {
-                        setFormData({
-                          ...formData,
-                          pricing_ych: { ...formData.pricing_ych, unit: e.target.value },
-                        });
-                        setHasChanges(true);
-                      }}
+                      value={localizedData.pricing_ych.unit}
+                      onChange={(e) =>
+                        updateLocalized("pricing_ych", {
+                          ...localizedData.pricing_ych,
+                          unit: e.target.value,
+                        })
+                      }
                       className="w-full px-3.5 py-2 rounded-xl border border-apple-red/20 text-xs sm:text-sm text-[#4A2810]"
                     />
                   </div>
@@ -911,14 +1002,13 @@ export default function AdminPage() {
                     </label>
                     <input
                       type="text"
-                      value={formData.pricing_ych.note}
-                      onChange={(e) => {
-                        setFormData({
-                          ...formData,
-                          pricing_ych: { ...formData.pricing_ych, note: e.target.value },
-                        });
-                        setHasChanges(true);
-                      }}
+                      value={localizedData.pricing_ych.note}
+                      onChange={(e) =>
+                        updateLocalized("pricing_ych", {
+                          ...localizedData.pricing_ych,
+                          note: e.target.value,
+                        })
+                      }
                       className="w-full px-3.5 py-2 rounded-xl border border-apple-red/20 text-xs sm:text-sm text-[#4A2810]"
                     />
                   </div>
@@ -929,14 +1019,13 @@ export default function AdminPage() {
                     </label>
                     <input
                       type="text"
-                      value={formData.pricing_ych.subtitle}
-                      onChange={(e) => {
-                        setFormData({
-                          ...formData,
-                          pricing_ych: { ...formData.pricing_ych, subtitle: e.target.value },
-                        });
-                        setHasChanges(true);
-                      }}
+                      value={localizedData.pricing_ych.subtitle}
+                      onChange={(e) =>
+                        updateLocalized("pricing_ych", {
+                          ...localizedData.pricing_ych,
+                          subtitle: e.target.value,
+                        })
+                      }
                       className="w-full px-3.5 py-2 rounded-xl border border-apple-red/20 text-xs sm:text-sm text-[#4A2810]"
                     />
                   </div>
@@ -961,13 +1050,12 @@ export default function AdminPage() {
 
                 <button
                   type="button"
-                  onClick={() => {
-                    setFormData({
-                      ...formData,
-                      pricing_notes: [...formData.pricing_notes, "Ghi chú mới..."],
-                    });
-                    setHasChanges(true);
-                  }}
+                  onClick={() =>
+                    updateLocalized("pricing_notes", [
+                      ...localizedData.pricing_notes,
+                      editLang === "en" ? "New note..." : "Ghi chú mới...",
+                    ])
+                  }
                   className="px-4 py-2 bg-apple-red text-white text-xs sm:text-sm font-extrabold rounded-2xl hover:bg-apple-red-dark shadow-sm cursor-pointer transition-all flex items-center justify-center gap-1.5 self-start sm:self-auto"
                 >
                   <span>+</span> Thêm Dòng Lưu Ý
@@ -975,7 +1063,7 @@ export default function AdminPage() {
               </div>
 
               <div className="space-y-3">
-                {formData.pricing_notes.map((note, idx) => (
+                {localizedData.pricing_notes.map((note, idx) => (
                   <div
                     key={idx}
                     className="flex items-center gap-2.5 bg-[#FFFDF9] p-3 sm:p-4 rounded-2xl border-2 border-apple-red/15 hover:border-apple-red/30 transition-colors shadow-xs"
@@ -985,19 +1073,17 @@ export default function AdminPage() {
                       type="text"
                       value={note}
                       onChange={(e) => {
-                        const copy = [...formData.pricing_notes];
+                        const copy = [...localizedData.pricing_notes];
                         copy[idx] = e.target.value;
-                        setFormData({ ...formData, pricing_notes: copy });
-                        setHasChanges(true);
+                        updateLocalized("pricing_notes", copy);
                       }}
                       className="flex-1 min-w-0 px-3 py-1.5 sm:py-2 rounded-xl border border-apple-red/20 text-xs sm:text-sm font-semibold text-[#4A2810] focus:border-apple-red focus:outline-hidden bg-white"
                     />
                     <button
                       type="button"
                       onClick={() => {
-                        const copy = formData.pricing_notes.filter((_, i) => i !== idx);
-                        setFormData({ ...formData, pricing_notes: copy });
-                        setHasChanges(true);
+                        const copy = localizedData.pricing_notes.filter((_, i) => i !== idx);
+                        updateLocalized("pricing_notes", copy);
                       }}
                       className="w-8 h-8 rounded-xl bg-red-50 text-red-600 hover:bg-red-500 hover:text-white flex items-center justify-center text-xs font-bold transition-colors cursor-pointer flex-shrink-0"
                       title="Xóa dòng"
@@ -1028,14 +1114,10 @@ export default function AdminPage() {
                   type="button"
                   onClick={() => {
                     const newSection: ToSSection = {
-                      title: "✨ Mục Điều Khoản Mới",
-                      content: ["Quy định đầu tiên..."],
+                      title: editLang === "en" ? "✨ New Section" : "✨ Mục Điều Khoản Mới",
+                      content: [editLang === "en" ? "First rule..." : "Quy định đầu tiên..."],
                     };
-                    setFormData({
-                      ...formData,
-                      tos_sections: [...formData.tos_sections, newSection],
-                    });
-                    setHasChanges(true);
+                    updateLocalized("tos_sections", [...localizedData.tos_sections, newSection]);
                   }}
                   className="px-4 py-2 bg-apple-red text-white text-xs sm:text-sm font-extrabold rounded-2xl hover:bg-apple-red-dark shadow-sm cursor-pointer transition-all flex items-center justify-center gap-1.5 self-start sm:self-auto"
                 >
@@ -1044,7 +1126,7 @@ export default function AdminPage() {
               </div>
 
               <div className="space-y-5">
-                {formData.tos_sections.map((section, sIdx) => (
+                {localizedData.tos_sections.map((section, sIdx) => (
                   <div
                     key={sIdx}
                     className="bg-[#FFFDF9] rounded-3xl p-4 sm:p-5 border-2 border-apple-red/20 shadow-xs space-y-3.5 max-w-full overflow-hidden"
@@ -1058,10 +1140,9 @@ export default function AdminPage() {
                           type="text"
                           value={section.title}
                           onChange={(e) => {
-                            const copy = [...formData.tos_sections];
+                            const copy = [...localizedData.tos_sections];
                             copy[sIdx] = { ...copy[sIdx], title: e.target.value };
-                            setFormData({ ...formData, tos_sections: copy });
-                            setHasChanges(true);
+                            updateLocalized("tos_sections", copy);
                           }}
                           className="w-full px-3.5 py-1.5 sm:py-2 rounded-xl border border-apple-red/25 text-sm sm:text-base font-extrabold text-apple-red bg-white focus:border-apple-red focus:outline-hidden"
                         />
@@ -1071,9 +1152,8 @@ export default function AdminPage() {
                         type="button"
                         onClick={() => {
                           if (confirm(`Xóa toàn bộ mục "${section.title}"?`)) {
-                            const copy = formData.tos_sections.filter((_, i) => i !== sIdx);
-                            setFormData({ ...formData, tos_sections: copy });
-                            setHasChanges(true);
+                            const copy = localizedData.tos_sections.filter((_, i) => i !== sIdx);
+                            updateLocalized("tos_sections", copy);
                           }
                         }}
                         className="self-end sm:self-center px-3 py-1.5 rounded-xl bg-red-50 text-red-600 hover:bg-red-500 hover:text-white text-xs font-bold cursor-pointer transition-colors"
@@ -1091,13 +1171,15 @@ export default function AdminPage() {
                         <button
                           type="button"
                           onClick={() => {
-                            const copy = [...formData.tos_sections];
+                            const copy = [...localizedData.tos_sections];
                             copy[sIdx] = {
                               ...copy[sIdx],
-                              content: [...copy[sIdx].content, "Nội dung quy định mới..."],
+                              content: [
+                                ...copy[sIdx].content,
+                                editLang === "en" ? "New rule..." : "Nội dung quy định mới...",
+                              ],
                             };
-                            setFormData({ ...formData, tos_sections: copy });
-                            setHasChanges(true);
+                            updateLocalized("tos_sections", copy);
                           }}
                           className="text-xs font-bold text-apple-red hover:underline cursor-pointer flex items-center gap-1"
                         >
@@ -1112,25 +1194,23 @@ export default function AdminPage() {
                             rows={2}
                             value={bullet}
                             onChange={(e) => {
-                              const copy = [...formData.tos_sections];
+                              const copy = [...localizedData.tos_sections];
                               const newContent = [...copy[sIdx].content];
                               newContent[bIdx] = e.target.value;
                               copy[sIdx] = { ...copy[sIdx], content: newContent };
-                              setFormData({ ...formData, tos_sections: copy });
-                              setHasChanges(true);
+                              updateLocalized("tos_sections", copy);
                             }}
                             className="flex-1 min-w-0 px-3 py-1.5 sm:py-2 rounded-xl border border-apple-red/20 text-xs sm:text-sm text-[#4A2810] font-medium leading-relaxed bg-white focus:border-apple-red focus:outline-hidden shadow-xs"
                           />
                           <button
                             type="button"
                             onClick={() => {
-                              const copy = [...formData.tos_sections];
+                              const copy = [...localizedData.tos_sections];
                               copy[sIdx] = {
                                 ...copy[sIdx],
                                 content: copy[sIdx].content.filter((_, i) => i !== bIdx),
                               };
-                              setFormData({ ...formData, tos_sections: copy });
-                              setHasChanges(true);
+                              updateLocalized("tos_sections", copy);
                             }}
                             className="mt-1 w-6 h-6 rounded-lg bg-red-50 text-red-600 hover:bg-red-500 hover:text-white flex items-center justify-center text-xs font-bold transition-colors cursor-pointer flex-shrink-0"
                             title="Xóa dòng"
@@ -1168,14 +1248,8 @@ export default function AdminPage() {
                     </label>
                     <input
                       type="text"
-                      value={formData.artist_name ?? DEFAULT_SETTINGS.artist_name ?? ""}
-                      onChange={(e) => {
-                        setFormData({
-                          ...formData,
-                          artist_name: e.target.value,
-                        });
-                        setHasChanges(true);
-                      }}
+                      value={localizedData.artist_name ?? DEFAULT_SETTINGS.artist_name ?? ""}
+                      onChange={(e) => updateLocalized("artist_name", e.target.value)}
                       placeholder="🍎 Táo Trái Mùa 🍏"
                       className="w-full px-3.5 py-2 rounded-2xl border-2 border-apple-red/20 font-bold text-sm sm:text-base text-apple-red bg-[#FFFDF9] focus:border-apple-red focus:outline-hidden"
                     />
@@ -1187,14 +1261,13 @@ export default function AdminPage() {
                     </label>
                     <input
                       type="text"
-                      value={formData.about_me.greeting}
-                      onChange={(e) => {
-                        setFormData({
-                          ...formData,
-                          about_me: { ...formData.about_me, greeting: e.target.value },
-                        });
-                        setHasChanges(true);
-                      }}
+                      value={localizedData.about_me.greeting}
+                      onChange={(e) =>
+                        updateLocalized("about_me", {
+                          ...localizedData.about_me,
+                          greeting: e.target.value,
+                        })
+                      }
                       className="w-full px-3.5 py-2 rounded-2xl border-2 border-apple-red/20 font-bold text-xs sm:text-sm text-apple-red bg-[#FFFDF9] focus:border-apple-red focus:outline-hidden"
                     />
                   </div>
@@ -1205,14 +1278,13 @@ export default function AdminPage() {
                     </label>
                     <textarea
                       rows={5}
-                      value={formData.about_me.intro}
-                      onChange={(e) => {
-                        setFormData({
-                          ...formData,
-                          about_me: { ...formData.about_me, intro: e.target.value },
-                        });
-                        setHasChanges(true);
-                      }}
+                      value={localizedData.about_me.intro}
+                      onChange={(e) =>
+                        updateLocalized("about_me", {
+                          ...localizedData.about_me,
+                          intro: e.target.value,
+                        })
+                      }
                       className="w-full px-3.5 py-2.5 rounded-2xl border-2 border-apple-red/20 text-xs sm:text-sm text-[#4A2810] font-medium leading-relaxed bg-[#FFFDF9] focus:border-apple-red focus:outline-hidden"
                     />
                   </div>
@@ -1223,14 +1295,13 @@ export default function AdminPage() {
                     </label>
                     <textarea
                       rows={3}
-                      value={formData.about_me.outro}
-                      onChange={(e) => {
-                        setFormData({
-                          ...formData,
-                          about_me: { ...formData.about_me, outro: e.target.value },
-                        });
-                        setHasChanges(true);
-                      }}
+                      value={localizedData.about_me.outro}
+                      onChange={(e) =>
+                        updateLocalized("about_me", {
+                          ...localizedData.about_me,
+                          outro: e.target.value,
+                        })
+                      }
                       className="w-full px-3.5 py-2.5 rounded-2xl border-2 border-apple-red/20 text-xs sm:text-sm text-[#4A2810] font-medium leading-relaxed bg-[#FFFDF9] focus:border-apple-red focus:outline-hidden"
                     />
                   </div>
@@ -1239,25 +1310,25 @@ export default function AdminPage() {
                 {/* Live Preview Card */}
                 <div>
                   <div className="text-xs font-bold uppercase tracking-wider text-[#4A2810]/70 mb-2">
-                    👁️ Xem trước hiển thị trên trang chủ:
+                    👁️ Xem trước hiển thị trên trang chủ ({editLang.toUpperCase()}):
                   </div>
                   <div className="bg-[#FFFDF9] rounded-3xl p-5 sm:p-7 border-2 border-apple-red/20 shadow-md relative overflow-hidden">
                     <div className="absolute -top-1 left-8 w-12 h-5 bg-leaf-green/40 rotate-[-5deg] rounded-sm pointer-events-none" />
                     <div className="absolute -top-1 right-10 w-12 h-5 bg-apple-red/35 rotate-[4deg] rounded-sm pointer-events-none" />
 
                     <h3 className="font-[family-name:var(--font-family-display)] text-xl sm:text-2xl text-apple-red text-center mb-4 text-shadow-cute">
-                      {formData.artist_name || DEFAULT_SETTINGS.artist_name} — About Me ✿
+                      {localizedData.artist_name || DEFAULT_SETTINGS.artist_name} — About Me ✿
                     </h3>
 
                     <div className="text-[#4A2810] text-sm sm:text-[15px] leading-loose text-center font-medium space-y-3.5">
                       <p className="text-base sm:text-lg font-bold text-apple-red">
-                        {formData.about_me.greeting}
+                        {localizedData.about_me.greeting}
                       </p>
                       <p className="whitespace-pre-line text-[#4A2810]">
-                        {formData.about_me.intro}
+                        {localizedData.about_me.intro}
                       </p>
                       <p className="text-[#4A2810]/80 whitespace-pre-line text-xs sm:text-sm">
-                        {formData.about_me.outro}
+                        {localizedData.about_me.outro}
                       </p>
                     </div>
 

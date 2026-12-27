@@ -2,10 +2,11 @@
 
 import React from "react";
 import { useSettings } from "@/lib/useSettings";
+import { DEFAULT_EN_CONTENT } from "@/lib/defaultData";
 
 export default function AboutSection() {
-  const { settings } = useSettings();
-  const about = settings.about_me;
+  const { settings, language } = useSettings();
+  const about = language === "en" ? (settings.en?.about_me || DEFAULT_EN_CONTENT.about_me) : settings.about_me;
 
   return (
     <section id="about" className="px-4 sm:px-5 py-10">

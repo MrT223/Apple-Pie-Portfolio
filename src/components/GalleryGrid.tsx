@@ -6,7 +6,7 @@ import { StarSparkles, DecorativeStars } from "./AppleAnimations";
 import { useSettings } from "@/lib/useSettings";
 
 export default function GalleryGrid() {
-  const { settings } = useSettings();
+  const { settings, language } = useSettings();
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
 
   const images = settings.gallery_images || [];
@@ -21,7 +21,11 @@ export default function GalleryGrid() {
           <h2 className="font-[family-name:var(--font-family-display)] text-3xl sm:text-4xl text-apple-red text-shadow-cute mb-2">
             Art Gallery
           </h2>
-          <p className="text-sm sm:text-base text-[#4A2810]/70 font-semibold">✿ Nhấp vào tranh để xem chi tiết ✿</p>
+          <p className="text-sm sm:text-base text-[#4A2810]/70 font-semibold">
+            {language === "en"
+              ? "✿ Tap an artwork to view details ✿"
+              : "✿ Nhấp vào tranh để xem chi tiết ✿"}
+          </p>
         </div>
 
         {/* Grid */}

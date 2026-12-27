@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { ApplePeel, AppleSplit, DecorativeStars } from "@/components/AppleAnimations";
 import ToSAccordion from "./ToSAccordion";
+import BilingualText from "@/components/BilingualText";
 
 export const metadata: Metadata = {
   title: "🍎 Terms of Service — Commission Rules",
@@ -20,7 +21,10 @@ export default function ToSPage() {
           </h1>
           <p className="text-[#4A2810]/70 text-sm sm:text-base font-semibold">✿ 利用規約 ✿</p>
           <p className="text-[#4A2810] text-sm sm:text-base font-medium mt-3 max-w-sm mx-auto leading-relaxed bg-white/70 backdrop-blur-sm py-1.5 px-4 rounded-full border border-apple-red/10 shadow-xs">
-            Vui lòng đọc kỹ trước khi đặt commission nhé! 🍎
+            <BilingualText
+              en="Please read carefully before ordering a commission! 🍎"
+              vi="Vui lòng đọc kỹ trước khi đặt commission nhé! 🍎"
+            />
           </p>
         </div>
 
@@ -54,10 +58,14 @@ export default function ToSPage() {
       <section className="px-4 sm:px-5 pb-12">
         <div className="bg-white rounded-3xl p-6 sm:p-8 border-2 border-apple-red/15 shadow-sm text-center">
           <h2 className="font-bold text-[#4A2810] text-lg sm:text-xl mb-2 flex items-center justify-center gap-2">
-            <span>💌</span> Bạn Đã Sẵn Sàng?
+            <span>💌</span>{" "}
+            <BilingualText en="Ready to Order?" vi="Bạn Đã Sẵn Sàng?" />
           </h2>
           <p className="text-[#4A2810]/75 text-sm sm:text-base leading-relaxed mb-6 font-medium">
-            Sau khi đọc kỹ điều khoản, hãy xem bảng giá để chọn gói vẽ phù hợp nhé!
+            <BilingualText
+              en="After reading the terms, check out the price list to pick the right package!"
+              vi="Sau khi đọc kỹ điều khoản, hãy xem bảng giá để chọn gói vẽ phù hợp nhé!"
+            />
           </p>
           <a
             href="/pricing"
@@ -70,7 +78,12 @@ export default function ToSPage() {
             "
           >
             <span>🍎</span>
-            <span>Xem Bảng Giá Commission</span>
+            <span>
+              <BilingualText
+                en="View Commission Prices"
+                vi="Xem Bảng Giá Commission"
+              />
+            </span>
           </a>
         </div>
       </section>

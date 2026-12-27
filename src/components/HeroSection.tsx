@@ -6,7 +6,7 @@ import { useRouter } from "next/navigation";
 import { AppleBlossoms, HeartApple, RotatingStars } from "./AppleAnimations";
 import AdminPasswordModal from "./AdminPasswordModal";
 import { useSettings } from "@/lib/useSettings";
-import { DEFAULT_SETTINGS } from "@/lib/defaultData";
+import { DEFAULT_SETTINGS, DEFAULT_EN_CONTENT } from "@/lib/defaultData";
 
 // Secret sequence to trigger admin mode
 // Order: #OC / Character -> #fanart -> #illustration -> #chibi cute
@@ -19,7 +19,11 @@ const SECRET_SEQUENCE = [
 
 export default function HeroSection() {
   const router = useRouter();
-  const { settings } = useSettings();
+  const { settings, language } = useSettings();
+  const artistName =
+    language === "en"
+      ? settings.en?.artist_name || settings.artist_name || DEFAULT_EN_CONTENT.artist_name
+      : settings.artist_name || DEFAULT_SETTINGS.artist_name;
 
   // Secret admin trigger state
   const [seqStep, setSeqStep] = useState(0);
@@ -118,7 +122,7 @@ export default function HeroSection() {
 
           {/* Artist name */}
           <h1 className="font-[family-name:var(--font-family-display)] text-4xl sm:text-5xl text-apple-red text-shadow-cute mb-3">
-            {settings.artist_name || DEFAULT_SETTINGS.artist_name}
+            {artistName}
           </h1>
 
           {/* Subtitle */}
@@ -157,7 +161,7 @@ export default function HeroSection() {
             "
           >
             <span className="text-lg animate-[wobble_2s_ease-in-out_infinite]">🍎</span>
-            <span>Xem Bảng Giá Commission</span>
+            <span>{language === "en" ? "View Commission Prices" : "Xem Bảng Giá Commission"}</span>
           </a>
         </div>
       </section>

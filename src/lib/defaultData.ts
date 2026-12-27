@@ -31,6 +31,17 @@ export interface AboutMeData {
   outro: string;
 }
 
+export type Language = "en" | "vi";
+
+export interface LocalizedContent {
+  artist_name?: string;
+  pricing_normal: PricingItem[];
+  pricing_ych: YCHPricing;
+  pricing_notes: string[];
+  tos_sections: ToSSection[];
+  about_me: AboutMeData;
+}
+
 export interface SiteSettings {
   artist_name?: string;
   gallery_images: GalleryImage[];
@@ -40,6 +51,7 @@ export interface SiteSettings {
   pricing_notes: string[];
   tos_sections: ToSSection[];
   about_me: AboutMeData;
+  en?: LocalizedContent;
   gallery_version?: string;
 }
 
@@ -144,6 +156,68 @@ export const DEFAULT_ABOUT_ME: AboutMeData = {
     "Hãy dạo xem phòng tranh nhỏ của tôi và tham khảo bảng giá nếu bạn muốn đặt vẽ nhé!",
 };
 
+export const DEFAULT_EN_CONTENT: LocalizedContent = {
+  artist_name: "🍎 Táo Trái Mùa 🍏",
+  pricing_normal: [
+    { type: "Chest-up", line: "$10", full: "$20" },
+    { type: "Half-body", line: "$13", full: "$25" },
+    { type: "Knee-up", line: "$16", full: "$32" },
+    { type: "Full-body", line: "$22", full: "$42" },
+  ],
+  pricing_ych: {
+    title: "Chibi YCH",
+    subtitle: "Your Character Here — Preset apple-themed poses",
+    price: "$5",
+    unit: "/ 1 character",
+    note: "Priced per character in the illustration",
+  },
+  pricing_notes: [
+    "Prices may vary depending on character design complexity",
+    "Full payment upfront before starting the sketch",
+    "Turnaround time: 3–7 business days (excluding weekends)",
+    "Limited slots per opening batch",
+    "Extra backgrounds / accessories / props available for an additional fee",
+  ],
+  tos_sections: [
+    {
+      title: "🍎 I. About Commissions",
+      content: [
+        "30% deposit after confirming your slot; remaining balance due after sketch approval.",
+        "Slots unpaid after 2 days will be automatically cancelled.",
+        "Additional character: +100% of base price.",
+        "Deadline up to 4 months (may take longer in case of unforeseen circumstances).",
+        "Free revisions during the sketch stage. Changes after lineart/final may incur an extra fee.",
+        "Will not draw: complex backgrounds, overly difficult poses, elderly, realistic people, furry, mecha, or heavy details.",
+        "Commercial use: ×3 | Private commission: ×1.5.",
+      ],
+    },
+    {
+      title: "👤 II. Client Guidelines",
+      content: [
+        "Please provide a complete brief with clear visual references.",
+        "Late briefs may require renegotiating the deadline (at least 15 days).",
+        "Deposits are non-refundable if the client cancels after payment.",
+        "🚫 STRICTLY NO AI TRAINING / FEEDING.",
+      ],
+    },
+    {
+      title: "🎨 III. Artist Rights",
+      content: [
+        "I reserve the right to showcase finished commissions as samples unless a private fee was paid.",
+        "I may decline requests that are outside my capability.",
+        "100% deposit refund if the deadline passes without a sketch.",
+      ],
+    },
+  ],
+  about_me: {
+    greeting: "Hello! Welcome to my little apple garden~ 🍎",
+    intro:
+      "I'm a digital illustrator who loves drawing cute characters, OCs, and fanart! My style is sweet, vibrant, and inspired by seasonal fruits 🌸",
+    outro:
+      "Feel free to browse my little gallery and check out the price list if you'd like to commission me!",
+  },
+};
+
 export const DEFAULT_SETTINGS: SiteSettings = {
   artist_name: "🍎 Táo Trái Mùa 🍏",
   gallery_images: DEFAULT_GALLERY_IMAGES,
@@ -153,5 +227,6 @@ export const DEFAULT_SETTINGS: SiteSettings = {
   pricing_notes: DEFAULT_PRICING_NOTES,
   tos_sections: DEFAULT_TOS_SECTIONS,
   about_me: DEFAULT_ABOUT_ME,
+  en: DEFAULT_EN_CONTENT,
   gallery_version: "1",
 };

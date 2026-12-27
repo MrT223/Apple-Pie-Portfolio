@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import { WobbleApple } from "./AppleAnimations";
 import { useSettings } from "@/lib/useSettings";
-import { PricingItem, YCHPricing } from "@/lib/defaultData";
+import { PricingItem, YCHPricing, DEFAULT_EN_CONTENT } from "@/lib/defaultData";
 
 type PricingCategory = "normal" | "ych";
 
@@ -13,13 +13,20 @@ const tabs: { key: PricingCategory; label: string; emoji: string }[] = [
 ];
 
 export default function PricingTable() {
-  const { settings } = useSettings();
+  const { settings, language } = useSettings();
   const [activeTab, setActiveTab] = useState<PricingCategory>("normal");
 
-  const normalPrices = settings.pricing_normal.filter(
+  const rawNormalPrices =
+    language === "en"
+      ? settings.en?.pricing_normal || DEFAULT_EN_CONTENT.pricing_normal
+      : settings.pricing_normal;
+  const normalPrices = rawNormalPrices.filter(
     (item) => item.type.trim().toLowerCase() !== "headshot"
   );
-  const ychPricing = settings.pricing_ych;
+  const ychPricing =
+    language === "en"
+      ? settings.en?.pricing_ych || DEFAULT_EN_CONTENT.pricing_ych
+      : settings.pricing_ych;
 
   return (
     <div className="max-w-lg mx-auto">
