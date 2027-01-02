@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useRef } from "react";
+import React, { useState, useRef, useEffect, useCallback } from "react";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { AppleBlossoms, HeartApple, RotatingStars } from "./AppleAnimations";
@@ -31,6 +31,40 @@ export default function HeroSection() {
 
   // Admin Modal state
   const [isPasswordModalOpen, setIsPasswordModalOpen] = useState(false);
+
+  // Auto-fit artist name on a single line
+  const nameContainerRef = useRef<HTMLDivElement>(null);
+  const nameHeadingRef = useRef<HTMLHeadingElement>(null);
+  const [nameFontSize, setNameFontSize] = useState<number | null>(null);
+
+  const fitArtistName = useCallback(() => {
+    const container = nameContainerRef.current;
+    const heading = nameHeadingRef.current;
+    if (!container || !heading) return;
+
+    const baseSize = window.innerWidth >= 640 ? 48 : 36;
+    heading.style.fontSize = `${baseSize}px`;
+
+    const availableWidth = container.clientWidth;
+    const textWidth = heading.scrollWidth;
+
+    if (textWidth > availableWidth && availableWidth > 0) {
+      const fitted = Math.max(16, Math.floor(baseSize * (availableWidth / textWidth) * 0.97));
+      heading.style.fontSize = `${fitted}px`;
+      setNameFontSize(fitted);
+    } else {
+      setNameFontSize(baseSize);
+    }
+  }, []);
+
+  useEffect(() => {
+    fitArtistName();
+    window.addEventListener("resize", fitArtistName);
+    if (typeof document !== "undefined" && document.fonts?.ready) {
+      document.fonts.ready.then(fitArtistName);
+    }
+    return () => window.removeEventListener("resize", fitArtistName);
+  }, [artistName, fitArtistName]);
 
   const handleTagClick = (tag: string) => {
     // Clear existing timer
@@ -94,7 +128,7 @@ export default function HeroSection() {
         <AppleBlossoms count={12} />
 
         {/* Content */}
-        <div className="relative z-10 flex flex-col items-center text-center px-6 max-w-md mx-auto animate-[fade-in-up_0.8s_ease-out_forwards]">
+        <div className="relative z-10 flex flex-col items-center text-center px-5 sm:px-6 w-full max-w-md mx-auto animate-[fade-in-up_0.8s_ease-out_forwards]">
           {/* Apple avatar frame */}
           <div className="relative mb-6">
             {/* Gingham circle frame */}
@@ -121,9 +155,15 @@ export default function HeroSection() {
           </div>
 
           {/* Artist name */}
-          <h1 className="font-[family-name:var(--font-family-display)] text-4xl sm:text-5xl text-apple-red text-shadow-cute mb-3">
-            {artistName}
-          </h1>
+          <div ref={nameContainerRef} className="w-full flex justify-center mb-3">
+            <h1
+              ref={nameHeadingRef}
+              style={nameFontSize ? { fontSize: `${nameFontSize}px` } : undefined}
+              className="font-[family-name:var(--font-family-display)] text-4xl sm:text-5xl text-apple-red text-shadow-cute whitespace-nowrap leading-tight"
+            >
+              {artistName}
+            </h1>
+          </div>
 
           {/* Subtitle */}
           <div className="mb-6">
